@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "botindex"
+version = "1.0.0"
+description = "Official Python SDK for BotIndex — whale tracking, prediction markets, crypto signals"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "BotIndex", email = "support@botindex.dev"}
+]
+keywords = ["crypto", "whale-tracking", "prediction-markets", "trading", "api", "mcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = [
+    "httpx>=0.24.0",
+    "pydantic>=2.0.0",
+]
+
+[project.urls]
+Homepage = "https://botindex.dev"
+Documentation = "https://api.botindex.dev/docs"
+Repository = "https://github.com/Cyberweasel777/botindex-python"
+Issues = "https://github.com/Cyberweasel777/botindex-python/issues"

@@ -5,14 +5,14 @@ build-backend = "hatchling.build"
 [project]
 name = "botindex"
 version = "1.0.0"
-description = "Official Python SDK for BotIndex — whale tracking, prediction markets, crypto signals"
+description = "Official Python SDK for BotIndex — crypto intelligence, compliance OSINT, agent discovery"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.9"
 authors = [
     {name = "BotIndex", email = "support@botindex.dev"}
 ]
-keywords = ["crypto", "whale-tracking", "prediction-markets", "trading", "api", "mcp"]
+keywords = ["crypto", "whale-tracking", "prediction-markets", "trading", "api", "mcp", "compliance", "osint", "agent-discovery", "defi"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",

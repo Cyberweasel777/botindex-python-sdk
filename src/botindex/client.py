@@ -10,7 +10,7 @@ from botindex.models import (
 )
 
 
-DEFAULT_BASE_URL = "https://api.botindex.dev"
+DEFAULT_BASE_URL = "https://king-backend.fly.dev"
 
 
 class BotIndex:
@@ -51,6 +51,9 @@ class BotIndex:
         self.v1 = V1Client(self)
         self.zora = ZoraClient(self)
         self.doppler = DopplerClient(self)
+        self.compliance = ComplianceClient(self)
+        self.alpha = AlphaClient(self)
+        self.discovery = DiscoveryClient(self)
     
     def _request(self, method: str, path: str, params: Optional[Dict] = None) -> Dict[str, Any]:
         """Make authenticated request to BotIndex API."""
@@ -178,3 +181,101 @@ class DopplerClient:
         """Recent Doppler token launches on Base. $0.01 per call."""
         params = {"limit": limit} if limit else None
         return self._client._request("GET", "/api/botindex/doppler/launches", params)
+
+
+class ComplianceClient:
+    """Regulatory compliance & OSINT intelligence."""
+    
+    def __init__(self, client: BotIndex):
+        self._client = client
+    
+    def headlines(self) -> Dict[str, Any]:
+        """
+        Latest crypto regulatory headlines from 24+ sources. FREE.
+        
+        SEC filings, CFTC actions, global regulatory news.
+        """
+        return self._client._request("GET", "/api/botindex/compliance/headlines")
+    
+    def signal_desk(self) -> Dict[str, Any]:
+        """
+        DeepSeek-powered compliance verdicts: COPY / IGNORE / COUNTER.
+        
+        Free: teaser with top verdict. Paid: full analysis with reasoning.
+        """
+        return self._client._request("GET", "/api/botindex/compliance/signal-desk")
+    
+    def threat_radar(self) -> Dict[str, Any]:
+        """
+        Overall regulatory threat score with enforcement tracker.
+        
+        Jurisdiction risk map (US/EU/APAC/LATAM), active enforcements,
+        safe harbors, builder advice.
+        
+        Free: threat level + trend only. Paid: full report.
+        """
+        return self._client._request("GET", "/api/botindex/compliance/threat-radar")
+    
+    def exposure(self, project: str) -> Dict[str, Any]:
+        """
+        Per-project regulatory exposure scan.
+        
+        Args:
+            project: Protocol/project name (e.g., "uniswap", "polymarket")
+        
+        Returns exposure level, score, active actions, risk factors.
+        Free: score + level only. Paid: full details.
+        """
+        return self._client._request("GET", "/api/botindex/compliance/exposure", {"project": project})
+    
+    def overview(self) -> Dict[str, Any]:
+        """
+        Lightweight compliance snapshot. FREE. No DeepSeek call.
+        
+        Headline count + signal desk summary + threat level + top jurisdictions.
+        """
+        return self._client._request("GET", "/api/botindex/compliance/overview")
+
+
+class AlphaClient:
+    """Cross-signal intelligence."""
+    
+    def __init__(self, client: BotIndex):
+        self._client = client
+    
+    def scan(self, q: str) -> Dict[str, Any]:
+        """
+        Alpha Scan — cross-signal convergence analysis. $0.10 per call.
+        
+        Args:
+            q: Search query (e.g., "polymarket election", "eth funding rate")
+        
+        DeepSeek-powered multi-source intelligence synthesis.
+        """
+        return self._client._request("GET", "/api/botindex/alpha-scan", {"q": q})
+
+
+class DiscoveryClient:
+    """Agorion agent service discovery."""
+    
+    def __init__(self, client: BotIndex):
+        self._client = client
+    
+    def discover(self, q: Optional[str] = None) -> Dict[str, Any]:
+        """
+        Find healthy agent service providers. FREE.
+        
+        Args:
+            q: Optional capability search (e.g., "crypto", "compliance")
+        """
+        params = {"q": q} if q else None
+        return self._client._request("GET", "/api/agorion/discover", params)
+    
+    def providers(self, q: Optional[str] = None) -> Dict[str, Any]:
+        """List all indexed providers. FREE."""
+        params = {"q": q} if q else None
+        return self._client._request("GET", "/api/agorion/providers", params)
+    
+    def stats(self) -> Dict[str, Any]:
+        """Registry statistics and health summary. FREE."""
+        return self._client._request("GET", "/api/agorion/stats")

@@ -1,4 +1,6 @@
-"""BotIndex Python SDK — Official SDK for whale tracking and prediction market signals."""
+"""BotIndex Python SDK — Official SDK for crypto intelligence, compliance, and agent discovery."""
+
+__version__ = "1.0.0"
 
 from botindex.client import BotIndex
 from botindex.models import (
